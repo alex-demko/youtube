@@ -1,0 +1,18 @@
+image:
+  repository: mini-devops-demo   # Image repository (override with your registry URL).
+  tag: latest                    # Image tag to deploy.
+  pullPolicy: IfNotPresent       # Skip pulls when the image already exists on the node.
+
+service:
+  type: ClusterIP                # Default service type for cluster-internal access.
+  port: 80                       # Port the service listens on inside the cluster.
+
+replicaCount: 1                  # Number of pod replicas managed by the Deployment.
+
+livenessProbe:
+  initialDelaySeconds: 5         # Seconds before the first liveness check.
+  periodSeconds: 10              # How often Kubernetes checks that the container is alive.
+
+readinessProbe:
+  initialDelaySeconds: 2         # Seconds before the first readiness check.
+  periodSeconds: 5               # How often Kubernetes checks that the pod is ready for traffic.

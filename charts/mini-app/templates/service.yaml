@@ -1,0 +1,16 @@
+apiVersion: v1                               # Services live in the core API group.
+kind: Service                                # Provides stable networking to the pods.
+metadata:
+  name: {{ include "mini-app.fullname" . }}  # Name that includes the Helm release for uniqueness.
+  labels:
+    app: {{ include "mini-app.name" . }}     # Label to tie resources together.
+    chart: {{ include "mini-app.chart" . }}   # Chart+version label for traceability.
+spec:
+  type: {{ .Values.service.type }}            # Service type (ClusterIP by default).
+  selector:
+    app: {{ include "mini-app.name" . }}     # Route traffic to pods carrying this label.
+  ports:
+    - name: http                              # Name helps with service discovery and readability.
+      protocol: TCP                           # HTTP rides over TCP.
+      port: {{ .Values.service.port }}        # Exposed port for clients inside the cluster.
+      targetPort: 8000                        # Forward traffic to the uvicorn port inside the pod.

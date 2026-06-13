@@ -1,0 +1,10 @@
+# Every Helm chart starts with API version v2 to enable modern features.
+apiVersion: v2
+# The chart's name; used in release naming and templating helpers.
+name: mini-app
+# Bump this when you change the chart contents (YAML templates or defaults).
+version: 0.1.0
+# The underlying application version; separate from the chart version above.
+appVersion: "1.0.0"
+# Human-readable description that shows up in `helm show` and repositories.
+description: Minimal FastAPI service used to teach Docker, Kubernetes, and Helm.

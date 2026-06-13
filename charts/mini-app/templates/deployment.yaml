@@ -1,0 +1,38 @@
+apiVersion: apps/v1                              # Deployment uses the stable apps API group.
+kind: Deployment                                 # Manages pod replicas for us.
+metadata:
+  name: {{ include "mini-app.fullname" . }}      # Unique release-aware name.
+  labels:
+    app: {{ include "mini-app.name" . }}         # App label used across resources.
+    chart: {{ include "mini-app.chart" . }}       # Chart+version label for traceability.
+spec:
+  replicas: {{ .Values.replicaCount }}            # Replica count comes from values.yaml.
+  selector:
+    matchLabels:
+      app: {{ include "mini-app.name" . }}        # Match pods carrying the app label.
+  template:
+    metadata:
+      labels:
+        app: {{ include "mini-app.name" . }}      # Apply the same label to pods.
+    spec:
+      containers:
+        - name: api                                # Container name inside the pod.
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"  # Image reference from values.
+          imagePullPolicy: {{ .Values.image.pullPolicy }}                  # Pull policy is configurable.
+          ports:
+            - containerPort: 8000                  # Container port exposed by uvicorn.
+          env:
+            - name: DEMO_MODE                      # Example env var showing Helm templating.
+              value: "helm"
+          livenessProbe:
+            httpGet:
+              path: /                              # Call the root endpoint for health.
+              port: 8000
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}  # Delay before first check.
+            periodSeconds: {{ .Values.livenessProbe.periodSeconds }}              # How often to check.
+          readinessProbe:
+            httpGet:
+              path: /                              # Same endpoint used for readiness.
+              port: 8000
+            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }} # Delay before ready checks.
+            periodSeconds: {{ .Values.readinessProbe.periodSeconds }}             # How often to verify readiness.
