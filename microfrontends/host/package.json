@@ -1,0 +1,21 @@
+{
+  "name": "host",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "webpack serve --mode development"
+  },
+  "dependencies": {
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "webpack": "^5",
+    "webpack-cli": "^4",
+    "webpack-dev-server": "^4",
+    "html-webpack-plugin": "^5",
+    "babel-loader": "^8",
+    "@babel/core": "^7",
+    "@babel/preset-react": "^7"
+  }
+}
