@@ -1,0 +1,19 @@
+---
+description: Shared AI workflow rules for this project
+alwaysApply: true
+---
+
+This Cursor rule is a thin adapter.
+
+Use the shared project contract:
+
+- `.agents/AGENTS.md`
+- `.agents/specs/openspec-workflow.md`
+- `.agents/specs/skill-chain.md`
+- `.agents/specs/ai-workflows.md`
+- `.agents/specs/coding-standards.md`
+- `.agents/specs/testing-policy.md`
+- `.agents/specs/model-routing.md`
+- `.agents/skills/*/SKILL.md` when a task matches a reusable skill
+
+Do not duplicate long workflow rules in this file.
