@@ -1,0 +1,22 @@
+{
+  "name": "redis-pubsub-socketio-collab-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "stack:pubsub": "docker compose up --build --force-recreate",
+    "stack:no-pubsub": "docker compose -f docker-compose.yml -f docker-compose.no-pubsub.yml up --build --force-recreate",
+    "load": "node scripts/load-test.js",
+    "load:demo": "ROOM_ID=demo-room CLIENTS=20 MESSAGES_PER_CLIENT=5 node scripts/load-test.js",
+    "load:stress": "CLIENTS=400 ROOMS=20 MESSAGES_PER_CLIENT=25 node scripts/load-test.js"
+  },
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "express": "^5.2.1",
+    "ioredis": "^5.11.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  }
+}

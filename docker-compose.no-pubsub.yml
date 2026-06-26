@@ -1,0 +1,12 @@
+services:
+  app1:
+    environment:
+      DISABLE_REDIS_ADAPTER: "true"
+
+  app2:
+    environment:
+      DISABLE_REDIS_ADAPTER: "true"
+
+  app3:
+    environment:
+      DISABLE_REDIS_ADAPTER: "true"

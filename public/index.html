@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redis Pub/Sub + Socket.IO Collab Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar">
+        <div>
+          <h1>Redis Pub/Sub Collab Demo</h1>
+          <p>Distributed Socket.IO editor with Redis fanout</p>
+        </div>
+
+        <form id="room-form" class="room-form">
+          <label>
+            Room
+            <input id="room-input" name="room" value="demo-room" autocomplete="off" />
+          </label>
+          <label>
+            Name
+            <input id="name-input" name="name" value="Alex" autocomplete="off" />
+          </label>
+          <button type="submit">Join</button>
+        </form>
+      </section>
+
+      <section class="metrics-grid">
+        <article>
+          <span>Socket server</span>
+          <strong id="instance">connecting</strong>
+        </article>
+        <article>
+          <span>Room users</span>
+          <strong id="presence">0</strong>
+        </article>
+        <article>
+          <span>Version</span>
+          <strong id="version">0</strong>
+        </article>
+        <article>
+          <span>Last latency</span>
+          <strong id="latency">-</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <textarea id="editor" spellcheck="false"></textarea>
+        <aside>
+          <h2>Live nodes</h2>
+          <ul id="users"></ul>
+          <h2>Events</h2>
+          <ol id="events"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
